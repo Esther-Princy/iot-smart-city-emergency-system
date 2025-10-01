@@ -1,0 +1,10 @@
+package com.smartcity.composite;
+
+/**
+ * IoT device type enumeration
+ */
+public enum DeviceType {
+    TEMPERATURE_SENSOR, SMOKE_DETECTOR, FIRE_ALARM, SECURITY_CAMERA, 
+    EMERGENCY_LIGHT, AIR_QUALITY_SENSOR, WATER_LEVEL_SENSOR, 
+    POWER_MONITOR, ACCESS_CONTROL, COMMUNICATION_DEVICE
+}
