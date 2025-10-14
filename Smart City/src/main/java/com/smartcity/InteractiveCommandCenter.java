@@ -3,10 +3,12 @@ package com.smartcity;
 import com.smartcity.commandcenter.EmergencyCommandCenter;
 import com.smartcity.commandcenter.EmergencyType;
 import com.smartcity.composite.*;
+import com.smartcity.utils.LoggerUtil;
 import java.util.Scanner;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+
 
 /**
  * Interactive command center that accepts user input and demonstrates real-time operations
@@ -22,6 +24,8 @@ public class InteractiveCommandCenter {
         this.commandCenter = new EmergencyCommandCenter();
         this.metroCity = createInteractiveCity();
         this.isRunning = true;
+        LoggerUtil.info("Smart City Command Center initialized successfully.");
+        
     }
     
     public void start() {
@@ -30,6 +34,7 @@ public class InteractiveCommandCenter {
         while (isRunning) {
             displayMainMenu();
             int choice = getIntInput("Enter your choice: ");
+            LoggerUtil.info("User selected menu option: " + choice);
             handleMainMenuChoice(choice);
         }
         
@@ -39,7 +44,7 @@ public class InteractiveCommandCenter {
     
     private void displayWelcome() {
         System.out.println("\n" + "═".repeat(70));
-        System.out.println("🚨 WELCOME TO SMART CITY IoT COMMAND CENTER 🏙️");
+        System.out.println(" WELCOME TO SMART CITY IoT COMMAND CENTER 🏙️");
         System.out.println("═".repeat(70));
         System.out.println("City: " + metroCity.getName());
         System.out.println("Mayor: " + metroCity.getMayor());
@@ -160,7 +165,7 @@ public class InteractiveCommandCenter {
         waitForEnter();
     }
     
-    private void simulateEmergencyResponse(EmergencyType emergencyType, Building location, String severity) {
+   /*  private void simulateEmergencyResponse(EmergencyType emergencyType, Building location, String severity) {
         try {
             var response = commandCenter.handleEmergency(emergencyType, location, severity);
             
@@ -183,7 +188,34 @@ public class InteractiveCommandCenter {
         } catch (Exception e) {
             System.out.println("❌ Error handling emergency: " + e.getMessage());
         }
+    } */
+
+    private void simulateEmergencyResponse(EmergencyType emergencyType, Building location, String severity) {
+    try {
+        LoggerUtil.info("Emergency triggered: " + emergencyType + " at " + location.getName() + " [Severity: " + severity + "]");
+        var response = commandCenter.handleEmergency(emergencyType, location, severity);
+
+        simulateProgress("Activating emergency protocols", 1000);
+        simulateProgress("Dispatching response teams", 800);
+        simulateProgress("Establishing perimeter security", 600);
+        simulateProgress("Coordinating with emergency services", 800);
+
+        System.out.print("\n⚠️ Emergency response is active. Resolve emergency? (Y/N): ");
+        if (scanner.nextLine().equalsIgnoreCase("Y")) {
+            commandCenter.resolveEmergency(response);
+            System.out.println("✅ Emergency successfully resolved!");
+            LoggerUtil.info("Emergency resolved successfully: " + emergencyType + " at " + location.getName());
+        } else {
+            LoggerUtil.warn("Emergency remains active: " + emergencyType + " at " + location.getName());
+            System.out.println("⚠️ Emergency response remains active.");
+        }
+
+    } catch (Exception e) {
+        LoggerUtil.error("Error handling emergency: " + emergencyType, e);
+        System.out.println("❌ Error handling emergency: " + e.getMessage());
     }
+}
+
     
     private void monitorCityStatus() {
         System.out.println("\n📡 REAL-TIME CITY MONITORING");
@@ -568,13 +600,13 @@ public class InteractiveCommandCenter {
     
     private String getEmergencyEmoji(EmergencyType type) {
         return switch (type) {
-            case FIRE -> "🔥";
-            case MEDICAL -> "🚑";
-            case SECURITY -> "🚨";
-            case ENVIRONMENTAL -> "🌪️";
-            case EARTHQUAKE -> "🏔️";
-            case FLOOD -> "🌊";
-            case POWER_OUTAGE -> "⚡";
+            case FIRE -> "fire";
+            case MEDICAL -> "MEDICAL";
+            case SECURITY -> "Security";
+            case ENVIRONMENTAL -> "Environmental";
+            case EARTHQUAKE -> "EARTHQUAKE";
+            case FLOOD -> "flood";
+            case POWER_OUTAGE -> "power outage";
         };
     }
 }

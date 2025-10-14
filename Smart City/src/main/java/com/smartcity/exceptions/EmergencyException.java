@@ -5,10 +5,10 @@ package com.smartcity.exceptions;
  */
 public class EmergencyException extends CityOperationException {
     public EmergencyException(String message) {
-        super(message);
+        super("[Emergency Error] " + message);
     }
-    
+
     public EmergencyException(String message, Throwable cause) {
-        super(message, cause);
+        super("[Emergency Error] " + message, cause);
     }
 }

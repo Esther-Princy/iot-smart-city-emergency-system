@@ -1,15 +1,16 @@
 package com.smartcity.commandcenter;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+import java.util.UUID;
+
 import com.smartcity.commandcenter.subsystems.AlertSystem;
 import com.smartcity.commandcenter.subsystems.CommunicationSystem;
 import com.smartcity.commandcenter.subsystems.MonitoringSystem;
 import com.smartcity.commandcenter.subsystems.ResponseSystem;
 import com.smartcity.composite.CityComponent;
 import com.smartcity.exceptions.EmergencyException;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
-import java.util.UUID;
 
 /**
  * Facade class that provides a simplified interface to the complex emergency management system.

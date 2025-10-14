@@ -5,10 +5,10 @@ package com.smartcity.exceptions;
  */
 public class DeviceException extends CityOperationException {
     public DeviceException(String message) {
-        super(message);
+        super("[Device Error] " + message);
     }
-    
+
     public DeviceException(String message, Throwable cause) {
-        super(message, cause);
+        super("[Device Error] " + message, cause);
     }
 }

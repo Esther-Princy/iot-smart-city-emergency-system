@@ -11,4 +11,7 @@ public interface CityComponent {
     void deactivateEmergency();
     ComponentStatus getStatus();
     ComponentType getComponentType();
+    default boolean isOperational() {
+        return getStatus() == ComponentStatus.ONLINE;
+    }
 }
